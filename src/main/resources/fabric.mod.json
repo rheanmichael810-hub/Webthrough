@@ -15,19 +15,8 @@
 	"icon": "assets/modid/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": [
-			"com.example.ExampleMod"
-		],
-		"client": [
-			"com.example.client.ExampleModClient"
-		]
-	},
-	"mixins": [
-		"modid.mixins.json",
-		{
-			"config": "modid.client.mixins.json",
-			"environment": "client"
-		}
+  "client": ["com.example.webthrough.WebThrough"]
+},
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
