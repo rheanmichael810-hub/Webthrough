@@ -34,3 +34,23 @@ public class WebThrough implements ClientModInitializer {
 
             if (entityHit == null) {
                 return InteractionResult.FAIL;
+            }
+
+            local.displayClientMessage(Component.literal("WebThrough: click caught"), true);
+
+            HitResult hit = local.pick(local.blockInteractionRange(), 1.0F, false);
+            Minecraft client = Minecraft.getInstance();
+
+            if (hit instanceof BlockHitResult blockHit
+                    && hit.getType() == HitResult.Type.BLOCK
+                    && client.gameMode != null) {
+                InteractionResult result = client.gameMode.useItemOn(local, hand, blockHit);
+                if (result.consumesAction()) {
+                    local.swing(hand);
+                }
+            }
+
+            return InteractionResult.FAIL;
+        });
+    }
+}
